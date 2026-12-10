@@ -1,0 +1,29 @@
+{
+  "files": {
+    "asset/asset.json": "57675bde78340a63894ed45e53e049d311c063fbe41793dfcd51e0e9a50aadcf",
+    "asset/gaussians.npz": "caeaa1e72d438d206c70ac3b735d9bf41402fbbac999e34d54e6001c7641152f",
+    "asset/gaussians.ply": "7a917e3d0e8000ed3b433b1659a136f981fb5afe6e4bf32bad8899e1d33e04c5",
+    "check_resume.py": "ea7547b96141cf0fabfd3dc6ed7c6ad438c65d9d34bbb6470a0e9f890813d0c5",
+    "comparison.json": "bb78c859332c118c2474b6f57673bc0c1a752ddb406f1a1b085ba72e649670bf",
+    "evaluation/c000_l006.npz": "55c5f650d94db292df83e6296ff2b5cda68d7e2e1d309970b328a9e23bf44e45",
+    "evaluation/c000_l006_debug.png": "a85e26e2a3b1508e161706106c7792a23db517e3bebeea0a19ba9b9dc9bcaa3b",
+    "evaluation/c005_l007.npz": "b20db935ad87b356fd6ccc06c173de51e8bebcd1969877e0cb76f38c0f615bfb",
+    "evaluation/c005_l007_debug.png": "604cd82c4d6c433ed39edeb425f1f9eac06200cdaff047a0f7c20cb5c3bb177e",
+    "evaluation/metrics.json": "c2a28baf0a07d40927cde0a6479dbafcc58bc8f636c8ff9a1a14b3384532a948",
+    "evaluation-timing.json": "63f721e94adadc07714ac47c92489289a250145d1ed15fd59924d7e823fefd1b",
+    "evaluation.log": "8019ba52977a532c65f4f2204fe997c65839ab0f6bc0558836847cbd525db6d5",
+    "legacy-resume-check.log": "749712a68d302d0f022de9265719ef379e8031a4dc6437539014adbc088f4923",
+    "material-diagnostics.json": "6344a1bc008274a9407bf0d3afcca235bad8eab9669d34ee629f505ecd3e3e2b",
+    "materials/checkpoint.pt": "b6584fb8b60a01f85aefb555eb2e9d2619bc8b7c37740e3e0e44c4517f8f325d",
+    "materials/run.json": "29b725d323e25441bf5e1d1cc21913551646c3a57f34ad79ad8b8a0a110f5f27",
+    "materials-initial-failed-timing.json": "81b03b1ea2b7a70181c8fe3122a85b4ed9124a4059579ef00479d4dc0281e30f",
+    "materials-initial-failed.log": "baf9ec8cb288d3e8bfb0bd5eb6c032e8327dd95a1cc4284e75d03548baa996ca",
+    "materials-timing.json": "8b553b1f0ac15a0f6960c7fbec56eec92ca350ee00c4fc4b6e49c61f7acff0a3",
+    "materials.log": "05348c5a818585dd33b4aac20fabac4a522993f3a8b40142940d932bb427d1ca",
+    "resume-check.json": "f50ca1ec6bc539f2de2d8ee78e2671f99fe2b6da50667c798c1139eafaab2982",
+    "resume-check.log": "fc5f9e01c7e88beb6fcaf809cd011bdcd3f540940c8cd99c87b3b3af1a069ffc",
+    "source/analyze_material_run.py": "713e98feafe470452cc77a071d4636800f48edbefe342bdadd3704129b7fe8b7",
+    "source/backend.py": "a2fedc51ebbc556ff5b595f162e2269005c9076d7bf39872083c33b0d6aa1e63",
+    "source/pipeline.py": "208da734630f7c288cf601b32c6dfcbb0c3ce167ac964361ee49c02f7659d14d"
+  }
+}
