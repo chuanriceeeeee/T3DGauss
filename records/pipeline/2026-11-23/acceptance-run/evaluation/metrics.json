@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_sha256": "e38d06737c22489f5ff9c7cece7f6733b4df56643e37fe96884368d47a16dfe6",
+  "scene_id": "sphere_smoke_v1",
+  "seed": 42,
+  "backend_commit": "a102f14c7e34b7bd5e421990e6f1593d39ebab83",
+  "runtime": {
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti"
+  },
+  "implementation_sha256": {
+    "scripts/pipeline.py": "64b909bff936f1365ba342b30ecd39da818aeb7cd6d3c336ceefbd90ee417337",
+    "t3dgs/backend.py": "a2fedc51ebbc556ff5b595f162e2269005c9076d7bf39872083c33b0d6aa1e63"
+  },
+  "summary": {
+    "train": {
+      "frames": 8,
+      "rgb_mae": 0.005693515677178466,
+      "psnr_peak_1": 34.30349600076741
+    },
+    "val_light": {
+      "frames": 4,
+      "rgb_mae": 0.01710662937734144,
+      "psnr_peak_1": 28.66346058155874
+    },
+    "test_light": {
+      "frames": 4,
+      "rgb_mae": 0.016827216365774705,
+      "psnr_peak_1": 28.827195219983835
+    },
+    "val_view": {
+      "frames": 2,
+      "rgb_mae": 0.006421718187932681,
+      "psnr_peak_1": 34.59017068929884
+    },
+    "val_joint": {
+      "frames": 1,
+      "rgb_mae": 0.021256635780001445,
+      "psnr_peak_1": 29.75343220820953
+    },
+    "test_view": {
+      "frames": 2,
+      "rgb_mae": 0.006658394803042339,
+      "psnr_peak_1": 34.707183926968874
+    },
+    "test_joint": {
+      "frames": 1,
+      "rgb_mae": 0.0233667044086651,
+      "psnr_peak_1": 29.399637928522818
+    }
+  },
+  "per_frame": {
+    "train": [
+      {
+        "frame_id": "c000_l000",
+        "rgb_mae": 0.004829708496710826,
+        "psnr_peak_1": 35.98599520025323,
+        "material_valid_pixels": 1169,
+        "material_coverage": 0.9083139083139083,
+        "albedo_mae": 0.08760310709476471,
+        "roughness_mae": 0.08448247611522675
+      },
+      {
+        "frame_id": "c000_l001",
+        "rgb_mae": 0.006411306493770011,
+        "psnr_peak_1": 31.50693604712751,
+        "material_valid_pixels": 1169,
+        "material_coverage": 0.9083139083139083,
+        "albedo_mae": 0.08760310709476471,
+        "roughness_mae": 0.08448247611522675
+      },
+      {
+        "frame_id": "c001_l000",
+        "rgb_mae": 0.005551724845205683,
+        "psnr_peak_1": 33.049166167220136,
+        "material_valid_pixels": 1175,
+        "material_coverage": 0.912975912975913,
+        "albedo_mae": 0.07919513434171677,
+        "roughness_mae": 0.0867907702922821
+      },
+      {
+        "frame_id": "c001_l001",
+        "rgb_mae": 0.005945669690607344,
+        "psnr_peak_1": 35.68479519975111,
+        "material_valid_pixels": 1175,
+        "material_coverage": 0.912975912975913,
+        "albedo_mae": 0.07919513434171677,
+        "roughness_mae": 0.0867907702922821
+      },
+      {
+        "frame_id": "c002_l000",
+        "rgb_mae": 0.0076323253115495706,
+        "psnr_peak_1": 32.17607891184167,
+        "material_valid_pixels": 1183,
+        "material_coverage": 0.9191919191919192,
+        "albedo_mae": 0.07008711993694305,
+        "roughness_mae": 0.07538893073797226
+      },
+      {
+        "frame_id": "c002_l001",
+        "rgb_mae": 0.0046957706940261865,
+        "psnr_peak_1": 36.675908596579,
+        "material_valid_pixels": 1183,
+        "material_coverage": 0.9191919191919192,
+        "albedo_mae": 0.07008711993694305,
+        "roughness_mae": 0.07538893073797226
+      },
+      {
+        "frame_id": "c003_l000",
+        "rgb_mae": 0.004778283467348871,
+        "psnr_peak_1": 35.884193043274976,
+        "material_valid_pixels": 1166,
+        "material_coverage": 0.905982905982906,
+        "albedo_mae": 0.08939073234796524,
+        "roughness_mae": 0.0761297345161438
+      },
+      {
+        "frame_id": "c003_l001",
+        "rgb_mae": 0.005703336418209237,
+        "psnr_peak_1": 33.46489484009162,
+        "material_valid_pixels": 1166,
+        "material_coverage": 0.905982905982906,
+        "albedo_mae": 0.08939073234796524,
+        "roughness_mae": 0.0761297345161438
+      }
+    ],
+    "val_light": [
+      {
+        "frame_id": "c000_l002",
+        "rgb_mae": 0.02248201536132486,
+        "psnr_peak_1": 29.136922517412938,
+        "material_valid_pixels": 1169,
+        "material_coverage": 0.9083139083139083,
+        "albedo_mae": 0.08760310709476471,
+        "roughness_mae": 0.08448247611522675
+      },
+      {
+        "frame_id": "c001_l002",
+        "rgb_mae": 0.02066874911692443,
+        "psnr_peak_1": 29.927524273362344,
+        "material_valid_pixels": 1175,
+        "material_coverage": 0.912975912975913,
+        "albedo_mae": 0.07919513434171677,
+        "roughness_mae": 0.0867907702922821
+      },
+      {
+        "frame_id": "c002_l002",
+        "rgb_mae": 0.011523517542483963,
+        "psnr_peak_1": 27.858974718949092,
+        "material_valid_pixels": 1183,
+        "material_coverage": 0.9191919191919192,
+        "albedo_mae": 0.07008711993694305,
+        "roughness_mae": 0.07538893073797226
+      },
+      {
+        "frame_id": "c003_l002",
+        "rgb_mae": 0.013752235488632514,
+        "psnr_peak_1": 27.730420816510602,
+        "material_valid_pixels": 1166,
+        "material_coverage": 0.905982905982906,
+        "albedo_mae": 0.08939073234796524,
+        "roughness_mae": 0.0761297345161438
+      }
+    ],
+    "test_light": [
+      {
+        "frame_id": "c000_l003",
+        "rgb_mae": 0.013088029752742406,
+        "psnr_peak_1": 27.698634782741024,
+        "material_valid_pixels": 1169,
+        "material_coverage": 0.9083139083139083,
+        "albedo_mae": 0.08760310709476471,
+        "roughness_mae": 0.08448247611522675
+      },
+      {
+        "frame_id": "c001_l003",
+        "rgb_mae": 0.010805426566474052,
+        "psnr_peak_1": 27.962607946740988,
+        "material_valid_pixels": 1175,
+        "material_coverage": 0.912975912975913,
+        "albedo_mae": 0.07919513434171677,
+        "roughness_mae": 0.0867907702922821
+      },
+      {
+        "frame_id": "c002_l003",
+        "rgb_mae": 0.020776028011876117,
+        "psnr_peak_1": 30.22539402490976,
+        "material_valid_pixels": 1183,
+        "material_coverage": 0.9191919191919192,
+        "albedo_mae": 0.07008711993694305,
+        "roughness_mae": 0.07538893073797226
+      },
+      {
+        "frame_id": "c003_l003",
+        "rgb_mae": 0.02263938113200624,
+        "psnr_peak_1": 29.42214412554356,
+        "material_valid_pixels": 1166,
+        "material_coverage": 0.905982905982906,
+        "albedo_mae": 0.08939073234796524,
+        "roughness_mae": 0.0761297345161438
+      }
+    ],
+    "val_view": [
+      {
+        "frame_id": "c004_l000",
+        "rgb_mae": 0.006250898468040068,
+        "psnr_peak_1": 34.97439960444001,
+        "material_valid_pixels": 1168,
+        "material_coverage": 0.9075369075369075,
+        "albedo_mae": 0.0716853216290474,
+        "roughness_mae": 0.0929703414440155
+      },
+      {
+        "frame_id": "c004_l001",
+        "rgb_mae": 0.006592537907825293,
+        "psnr_peak_1": 34.205941774157665,
+        "material_valid_pixels": 1168,
+        "material_coverage": 0.9075369075369075,
+        "albedo_mae": 0.0716853216290474,
+        "roughness_mae": 0.0929703414440155
+      }
+    ],
+    "val_joint": [
+      {
+        "frame_id": "c004_l002",
+        "rgb_mae": 0.021256635780001445,
+        "psnr_peak_1": 29.75343220820953,
+        "material_valid_pixels": 1168,
+        "material_coverage": 0.9075369075369075,
+        "albedo_mae": 0.0716853216290474,
+        "roughness_mae": 0.0929703414440155
+      }
+    ],
+    "test_view": [
+      {
+        "frame_id": "c005_l000",
+        "rgb_mae": 0.006071097494074446,
+        "psnr_peak_1": 34.94741556738794,
+        "material_valid_pixels": 1185,
+        "material_coverage": 0.9207459207459208,
+        "albedo_mae": 0.07656167447566986,
+        "roughness_mae": 0.07522159069776535
+      },
+      {
+        "frame_id": "c005_l001",
+        "rgb_mae": 0.007245692112010232,
+        "psnr_peak_1": 34.466952286549805,
+        "material_valid_pixels": 1185,
+        "material_coverage": 0.9207459207459208,
+        "albedo_mae": 0.07656167447566986,
+        "roughness_mae": 0.07522159069776535
+      }
+    ],
+    "test_joint": [
+      {
+        "frame_id": "c005_l003",
+        "rgb_mae": 0.0233667044086651,
+        "psnr_peak_1": 29.399637928522818,
+        "material_valid_pixels": 1185,
+        "material_coverage": 0.9207459207459208,
+        "albedo_mae": 0.07656167447566986,
+        "roughness_mae": 0.07522159069776535
+      }
+    ]
+  },
+  "protocol": "foreground linear RGB; fixed peak=1; material maps alpha-normalized; alpha>.95 and interior GT mask"
+}

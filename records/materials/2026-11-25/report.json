@@ -1,0 +1,80 @@
+{
+  "scope": "same_shader_shared_material_known_geometry_no_gaussian_reconstruction",
+  "shader": "t3dgs.backend.shade",
+  "seed": 42,
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "steps": 400,
+  "lr": 0.05,
+  "loss": "mean_linear_RGB_L1_on_two_training_lights",
+  "target": {
+    "albedo": [
+      0.44999998807907104,
+      0.20000000298023224,
+      0.07999999821186066
+    ],
+    "roughness": 0.3499999940395355
+  },
+  "learned": {
+    "albedo": [
+      0.448879212141037,
+      0.200811505317688,
+      0.08054877072572708
+    ],
+    "roughness": 0.3529338538646698
+  },
+  "first_raw_gradient": {
+    "raw_albedo": [
+      0.0331551693379879,
+      0.03495820611715317,
+      0.03502681106328964
+    ],
+    "raw_roughness": [
+      0.0010713490191847086
+    ]
+  },
+  "initial_train_l1": 0.11189943552017212,
+  "final_train_l1": 0.00040973411523737013,
+  "held_out_light_l1": 0.0003820450510829687,
+  "lights": [
+    {
+      "direction_ws": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "radiance": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "direction_ws": [
+        0.5070925354957581,
+        0.16903084516525269,
+        0.8451542258262634
+      ],
+      "radiance": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "direction_ws": [
+        -0.4210759699344635,
+        0.3368607759475708,
+        0.842151939868927
+      ],
+      "radiance": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  ],
+  "held_out_light_index": 2,
+  "albedo_max_error": 0.0011207759380340576,
+  "roughness_error": 0.0029338598251342773,
+  "preview": "rows: train light 0, train light 1, held-out light; columns: target, initial, learned; linear_to_sRGB"
+}

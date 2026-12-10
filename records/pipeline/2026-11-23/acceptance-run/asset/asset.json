@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "representation": "physical_pbr_gaussians",
+  "world": {
+    "up": "+Z",
+    "handedness": "right",
+    "unit": "meter"
+  },
+  "parameters": "activated_physical",
+  "files": {
+    "gaussians.npz": {
+      "path": "gaussians.npz",
+      "sha256": "1c0085106e4ada2202a7384209858c3e09f1268982625213d14ad71293cfd98a"
+    },
+    "gaussians.ply": {
+      "path": "gaussians.ply",
+      "sha256": "529edc80f1f6e87a84648fdc9bea013543f9c289e35658a3e3a6364a7a8342f4"
+    }
+  },
+  "count": 1024,
+  "roughness_semantics": "perceptual_r; GGX alpha=r^2",
+  "shading": "Lambert + baseline GGX; dielectric F0=0.04; directional lights; no visibility/indirect",
+  "dataset_sha256": "e38d06737c22489f5ff9c7cece7f6733b4df56643e37fe96884368d47a16dfe6",
+  "scene_id": "sphere_smoke_v1",
+  "seed": 42,
+  "backend_commit": "a102f14c7e34b7bd5e421990e6f1593d39ebab83",
+  "runtime": {
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti"
+  },
+  "implementation_sha256": {
+    "scripts/pipeline.py": "64b909bff936f1365ba342b30ecd39da818aeb7cd6d3c336ceefbd90ee417337",
+    "t3dgs/backend.py": "a2fedc51ebbc556ff5b595f162e2269005c9076d7bf39872083c33b0d6aa1e63"
+  },
+  "geometry_sha256": "7376091b3b3922dbda0e40bb9b9858a30300a76d5316ade6e8641f6c6672fb27",
+  "geometry_init": "random_volume_bbox",
+  "geometry_steps": 600,
+  "material_steps": 600,
+  "truth_material_supervision": false,
+  "loss": "masked_linear_rgb_l1 + optional_image_edge_aware_smooth"
+}
