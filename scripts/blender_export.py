@@ -1,9 +1,10 @@
-"""Run with Blender --background --python this_file -- --config ... --output ..."""
+"""在 Blender 后台渲染合成场景，输出线性 EXR 和原始清单。"""
 import argparse
 import json
 import math
 from pathlib import Path
 import sys
+
 import bpy
 from mathutils import Vector
 
@@ -42,8 +43,7 @@ for name, kind in [('Albedo', 'COLOR'), ('Roughness', 'VALUE'), ('PositionWS', '
     aov = layer.aovs.add()
     aov.name, aov.type = name, kind
 
-# Do not use cfg.get('objects', [cfg['radius'], ...]): Python evaluates
-# that default even when objects exists, breaking the multi-object config.
+# 只有旧的单球配置才有顶层 radius。多物体配置直接读 objects。
 if 'objects' in cfg:
     objects_cfg = cfg['objects']
     if not objects_cfg:

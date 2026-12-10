@@ -1,4 +1,4 @@
-"""标准数据集读取、防泄漏划分与相机重投影几何校验。"""
+"""读取标准数据集，检查帧划分、相机参数和图像通道。"""
 import hashlib
 import json
 from pathlib import Path
@@ -31,7 +31,7 @@ def digest(path):
 
 
 def write_json(path, value):
-    # 先写临时文件再原子替换，避免中断留下损坏的 JSON
+    # 完整写出后再替换，进程中断时旧清单仍能读取。
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     temp_path = target.with_suffix(target.suffix + '.tmp')
@@ -53,7 +53,7 @@ def split_name(camera_split, light_split):
     if camera_split not in ('train', 'val', 'test') or light_split not in ('train', 'val', 'test'):
         raise ValueError('Invalid camera or light split')
 
-    # 相机与光照正交划分，剔除 val/test 交叉项防止泄漏
+    # 验证机位和测试灯的组合，以及反过来的组合，都不参与评测。
     if 'test' in (camera_split, light_split):
         if 'val' in (camera_split, light_split):
             return 'unused'
@@ -179,7 +179,7 @@ class Dataset:
             if not np.allclose(normal_norms, 1.0, atol=1e-4):
                 raise ValueError('Invalid surface normal')
 
-            # 用世界坐标反算相机深度与像素重投影，闭环校验内外参
+            # 用 AOV 里的世界坐标反投影，检查导出的深度和相机是否对得上。
             positions = channels['position_ws'][valid]
             w2c = np.linalg.inv(c2w)
             pos_cam = np.c_[positions, np.ones(len(positions))] @ w2c.T

@@ -1,4 +1,4 @@
-"""两阶段训练与评测入口：数据校验 -> 几何重建 -> 材质反演 -> 物理资产导出与评测。"""
+"""先重建几何，再拟合材质。两阶段的结果可以单独导出和评测。"""
 import argparse
 from collections import defaultdict
 import json
@@ -75,7 +75,7 @@ def build_metadata(dataset):
 
 
 def load_train_cache(dataset, training_frames):
-    # 预先把训练帧的 rgb 和 mask 搬到显存，减少训练循环里的磁盘读取
+    # 每帧都会被反复采样，提前把 RGB 和掩码放进显存。
     cache = {}
     for frame in training_frames:
         channels = dataset.load(frame)
@@ -87,6 +87,7 @@ def load_train_cache(dataset, training_frames):
 
 
 def sample_frame(step, frames):
+    # 把随机种子和步数绑在一起，续训时能接上原来的采样序列。
     idx = int(np.random.default_rng(42 + step).integers(len(frames)))
     return frames[idx]
 
@@ -129,7 +130,7 @@ def run_geometry(args, dataset, cameras, training_frames, cache, run_dir, metada
     if ckpt_path.exists() and not args.resume:
         raise RuntimeError('Run exists; use --resume or new --run')
 
-    # 在 [-0.7, 0.7]^3 内随机初始化高斯中心与单位法线，不使用真值几何
+    # 在场景包围盒里随机放置高斯，后续由训练图像约束形状。
     pc = GaussianModel(0)
     rng = np.random.default_rng(42)
     xyz = rng.uniform(-0.7, 0.7, (args.points, 3)).astype(np.float32)
@@ -162,7 +163,8 @@ def run_geometry(args, dataset, cameras, training_frames, cache, run_dir, metada
     if saved_ckpt is not None:
         optimizer.load_state_dict(saved_ckpt['optimizer'])
 
-    # 几何重建只用第一盏训练灯，避免多光照混叠干扰形状收敛
+    # 几何阶段拟合的是视图颜色。同一表面在不同灯下的颜色会互相干扰，
+    # 所以这一阶段只取第一盏训练灯。
     manifest = dataset.manifest
     first_train_light = next(
         k for k, light in manifest['lights'].items() if light['split'] == 'train'
@@ -248,7 +250,7 @@ def run_geometry(args, dataset, cameras, training_frames, cache, run_dir, metada
 
 
 def restore_optimizer_groups(saved_ckpt, opt_params):
-    # 兼容早期单参数组 checkpoint，续训时按原分组结构恢复
+    # 早期的检查点把两个材质参数放在同一组。续训沿用保存时的分组和学习率。
     saved_groups = saved_ckpt['optimizer']['param_groups']
     flat_indices = [idx for group in saved_groups for idx in group['params']]
     if flat_indices != list(range(len(opt_params))):
@@ -302,7 +304,6 @@ def run_materials(args, dataset, cameras, training_frames, cache, run_dir, metad
         start_step = saved_ckpt['step']
         history = prev_run['history']
 
-    # 读取并冻结阶段一几何参数
     with np.load(run_dir / 'geometry/geometry.npz', allow_pickle=False) as geo_pkg:
         geometry = {k: tensor(geo_pkg[k]) for k in geo_pkg.files}
 
@@ -359,7 +360,7 @@ def run_materials(args, dataset, cameras, training_frames, cache, run_dir, metad
         )
         rgb_loss = masked_l1(out['rgb'], target['rgb'], target['mask'])
 
-        # 参考平滑项的边缘权重为 3 通道 RGB，Albedo(3ch) 与 Roughness(1ch) 需分开计算
+        # 边缘权重有三个 RGB 通道，不能直接乘到拼在一起的四个材质通道上。
         if args.smooth:
             smooth_a = first_order_edge_aware_loss(out['features'][:3] * target['mask'], target['rgb'])
             smooth_r = first_order_edge_aware_loss(out['features'][3:4] * target['mask'], target['rgb'])
@@ -478,7 +479,7 @@ def run_evaluate(dataset, cameras, run_dir, metadata):
             mse = float((((rgb - target['rgb']) ** 2) * mask).sum() / denom)
             psnr = float(-10.0 * np.log10(max(mse, 1e-12)))
 
-            # 仅在真值内部表面与预测高覆盖交集上统计材质误差
+            # 轮廓处容易混入背景，只在真值内部且预测覆盖足够的像素上比材质。
             gt_valid = target['valid_surface'][..., 0] > 0.5
             valid = gt_valid & (pred['alpha'][..., 0] > 0.95)
             pred_albedo = pred['features'][..., :3]
@@ -511,7 +512,7 @@ def run_evaluate(dataset, cameras, run_dir, metadata):
             save_srgb_png(eval_dir / f'{frame_id}_prediction.png', rgb)
             save_srgb_png(eval_dir / f'{frame_id}_reference.png', target['rgb'])
 
-            # 5 合 1 调试图：预测 RGB | 真值 RGB | 4 倍误差 | 预测 Albedo | 预测 Roughness
+            # 把误差放大四倍，调试图里更容易看出高光和轮廓的偏差。
             err_vis = np.clip(np.abs(rgb - target['rgb']) * 4.0, 0.0, 1.0)
             rough_vis = np.repeat(np.clip(pred_roughness, 0.0, 1.0), 3, axis=-1)
             debug_views = [

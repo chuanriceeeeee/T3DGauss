@@ -1,4 +1,4 @@
-"""核验 3200 步消融实验产物的一致性，并导出最终报告汇总 JSON 与 Markdown 表格。"""
+"""核对三组消融的实验记录，汇总成 JSON 和 Markdown。"""
 
 import argparse
 import json
@@ -123,7 +123,7 @@ def audit_single_run(root, label, dataset, geometry, geometry_sha, archived):
             observed_frames[frame_id] = split
     require(len(observed_frames) == 120 and observed_frames == expected_frames, f'{name}: evaluation frames or splits mismatch')
 
-    # 抽检两帧预测 NPZ，独立核对 MAE 与 PSNR
+    # 从保存的预测图重算两帧，避免只按 metrics.json 的汇总数字做核验。
     checked_frames = []
     for frame_id in ('c000_l006', 'c005_l007'):
         split, mae, psnr = recompute_frame_metrics(dataset, root / 'evaluation', frame_id)
