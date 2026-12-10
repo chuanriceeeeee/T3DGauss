@@ -1,39 +1,59 @@
 # T3DGauss
 
-受控光照下的高斯重建、材质反演与 Python 查看器。仓库提供 64×64 球体回归样例、128 帧 256×256 三物体数据、冻结几何和三组正式消融的归档。
+T3DGauss 是一个 3D Gaussian Splatting 课程项目。给定多视角、多光照的合成图像，先重建高斯几何，再固定几何拟合每个高斯的 Albedo 和 Roughness。导出的资产可以在 Python 查看器里换光照，也可以单独查看材质、法线和深度。光栅化后端基于 [Relightable3DGaussian](https://github.com/NJU-3DV/Relightable3DGaussian)。
 
-## 快速检查
+仓库附带两套数据。64×64 球体用于检查流水线，256×256 三物体场景用于消融实验，共 128 帧。三物体的预训练资产和实验记录位于 [归档目录](records/final/2026-12-06/)。
 
-在项目根目录，用独立的 Python 3.11 环境安装 CPU 检查所需依赖。这两项检查无需 CUDA 或 Blender。
+## 先检查数据
+
+克隆后进入仓库根目录。下面的检查只需要 Python 3.11，可以在没有 GPU 的机器上运行。
 
 ```powershell
+git clone https://github.com/chuanriceeeeee/T3DGauss.git
+cd T3DGauss
 python -m pip install numpy==1.26.4 plyfile==1.1
 python -m unittest discover -s tests -v
 python -c "from t3dgs.data import Dataset; print(Dataset('data/still_life_256_v1').validate())"
 ```
 
-## GPU 环境与演示
+正常情况下会通过 7 项测试，三物体数据校验会报告 128 帧。
 
-在 Windows x64 上按 [环境复原说明](SETUP.md) 安装工具链、固定版本的 PyTorch 和第三方 CUDA 扩展。非 RTX 5060 Ti 的机器在构建前将 `TORCH_CUDA_ARCH_LIST` 设为自己 GPU 的 Compute Capability。
+## 打开预训练模型
+
+先按 [SETUP.md](SETUP.md) 配置 Windows 上的 PyTorch 和 CUDA 扩展，然后运行：
 
 ```powershell
 . .\scripts\activate.ps1
 python scripts/view_asset.py --asset records/final/2026-12-06/still_life_256_main_v3/asset --dataset data/still_life_256_v1 --gui
+```
+
+打开后可以改变光照方向和强度，或切换到 Albedo、Roughness、Normal 和 Depth 视图。
+
+## 训练与评测
+
+第一次跑训练建议从球体开始。这个命令会跑完几何训练、材质训练和评测，最后把渲染结果写到 `outputs/reproduce_fixture/viewer/default.png`。
+
+```powershell
 .\scripts\run_pipeline.ps1 -Dataset fixtures/sphere_smoke_v1/dataset -Run outputs/reproduce_fixture
 ```
 
-交互查看器支持光照方向和强度，以及 Beauty、Albedo、Roughness、Normal 和 Depth 五种视图。球体流水线可以直接使用随仓库提供的 fixture。三物体训练和评测直接使用标准 NPZ 数据。若要重新渲染原始 EXR，请使用 `configs/still_life_256_v1.json`，并通过 `run_pipeline.ps1` 指定新的 `-Dataset` 路径和本机 Blender 路径。
-
-## 复验 256×256 消融
+用仓库里的标准 NPZ 数据可以直接复跑三物体实验。下面第一条命令从归档预测中抽查每组两帧，并在 `outputs/ablation_audit/` 生成指标表。第二条命令复用同一份 6144 高斯几何，让每组材质各训练 3200 步，结果写到 `outputs/reproduce_256/`。
 
 ```powershell
-. .\scripts\activate.ps1
 python scripts/audit_ablation_runs.py --archive
 .\scripts\reproduce_ablation.ps1
 ```
 
-第一条 Python 命令复核归档中的三组实验，重算每组两帧的 RGB 指标，并将表格写入 `outputs/ablation_audit`。训练脚本复用同一份 6144 高斯几何，以相同步数和损失重跑三组材质实验，输出到 `outputs/reproduce_256`。用 `-RebuildGeometry` 可从随机初始化重训 2000 步几何。用 `-RunRoot` 可指定新的输出目录。
+如果也想从随机初始化重训几何，使用 `-RebuildGeometry`。重新运行时可以用 `-RunRoot` 指定新的输出目录。重新从 Blender 生成输入数据的步骤见 [SETUP.md](SETUP.md)，生成后可按 [数据与资产协议](contracts/) 检查文件。
 
-[数据与资产协议](contracts/)
+## 换光结果
 
-报告中的图像与材质指标来自一个合成场景。当前着色器使用直接方向光，材质误差与覆盖率需和 RGB 指标一起看。
+下表来自正式归档的 `test_light`，含 24 帧。三组共享几何，所以材质覆盖率相同。
+
+| 材质训练 | PSNR ↑ (dB) | RGB MAE ↓ | Albedo MAE ↓ | Roughness MAE ↓ | 材质覆盖率 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 多光照，学习 Roughness | 27.45 | 0.00857 | 0.05499 | 0.20276 | 93.32% |
+| 单光照，学习 Roughness | 25.21 | 0.02080 | 0.12768 | 0.20833 | 93.32% |
+| 多光照，固定 Roughness 为 0.5 | 27.58 | 0.00866 | 0.05405 | 0.22566 | 93.32% |
+
+在这个场景里，多光照组的换光图像误差和 Albedo 误差低于单光照组。固定 Roughness 组的 PSNR 略高，但粗糙度误差也更大。当前着色器只计算直接方向光，表中结果限于这个合成场景。
