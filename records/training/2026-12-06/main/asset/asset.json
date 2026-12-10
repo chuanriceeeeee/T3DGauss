@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "representation": "physical_pbr_gaussians",
+  "world": {
+    "up": "+Z",
+    "handedness": "right",
+    "unit": "meter"
+  },
+  "parameters": "activated_physical",
+  "files": {
+    "gaussians.npz": {
+      "path": "gaussians.npz",
+      "sha256": "c154cfd0432f658ad15fb6b9ddc70ce60d5b9ea21136bc7fd68cb01d0c0de4d9"
+    },
+    "gaussians.ply": {
+      "path": "gaussians.ply",
+      "sha256": "782e6ae9d636efe2d9a9e70fb4897e750b0f594be1f96321d96aa5526e8bcd13"
+    }
+  },
+  "count": 6144,
+  "roughness_semantics": "perceptual_r; GGX alpha=r^2",
+  "shading": "Lambert + baseline GGX; dielectric F0=0.04; directional lights; no visibility/indirect",
+  "dataset_sha256": "8323c76721bf0f463b7ba7c4f534459a0b4f4902d62d3659e72c7692831d3b2c",
+  "scene_id": "still_life_256_v1",
+  "seed": 42,
+  "backend_commit": "a102f14c7e34b7bd5e421990e6f1593d39ebab83",
+  "runtime": {
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti"
+  },
+  "implementation_sha256": {
+    "scripts/pipeline.py": "fa6963a770a7fc6cd290d62a3de2a55953d198d960bb07a6712d596c5a832e94",
+    "t3dgs/backend.py": "a2fedc51ebbc556ff5b595f162e2269005c9076d7bf39872083c33b0d6aa1e63"
+  },
+  "geometry_sha256": "4819b26ee82cec3036136ec48aba9b30ac2776a4402d50c547b78d9e99f74ab7",
+  "geometry_init": "random_volume_bbox",
+  "geometry_steps": 2000,
+  "material_steps": 1600,
+  "truth_material_supervision": false,
+  "loss": "masked_linear_rgb_l1 + optional_image_edge_aware_smooth"
+}

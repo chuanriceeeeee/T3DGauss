@@ -1,0 +1,12 @@
+test_asset_and_invalid_raw_parameters (test_contracts.Contracts.test_asset_and_invalid_raw_parameters) ... ok
+test_checksum_detects_corruption (test_contracts.Contracts.test_checksum_detects_corruption) ... ok
+test_dataset_and_material_aovs (test_contracts.Contracts.test_dataset_and_material_aovs) ... ok
+test_no_validation_test_mix_in_train (test_contracts.Contracts.test_no_validation_test_mix_in_train) ... ok
+test_reject_paths_outside_dataset (test_contracts.Contracts.test_reject_paths_outside_dataset) ... ok
+test_reject_split_leakage (test_contracts.Contracts.test_reject_split_leakage) ... ok
+test_reject_wrong_camera (test_contracts.Contracts.test_reject_wrong_camera) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.559s
+
+OK

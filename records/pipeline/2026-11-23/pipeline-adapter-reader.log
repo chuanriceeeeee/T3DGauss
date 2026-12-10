@@ -1,0 +1,10 @@
+Reading Training Transforms
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+ 25%|������       | 1/4 [00:00<00:00,  8.05it/s]
+                                             
+
+Reading Test Transforms
+  0%|          | 0/1 [00:00<?, ?it/s]
+                                     
+OFFICIAL_BASELINE_DATA_READER_PASS
