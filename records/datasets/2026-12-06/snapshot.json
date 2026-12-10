@@ -1,0 +1,19 @@
+{
+  "dataset_root": "data/still_life_256_v1",
+  "files": {
+    "blender_export.py": "8d77789c0f223d26375e3ff69a94d5bc225fd1b6057770746ddd2c454b2ffd67",
+    "camera_contact_sheet.png": "cede31a9b9f4b10ec6ccf35e3f9df8e22393aae2b967e4f24259b1811ad58f3b",
+    "check_scene_dataset.py": "4401d4c34d63be9047b1b701792ab331c427f6908a9e5107f2d73af91c4ac3a7",
+    "legacy-channel-comparison.json": "14424e1d7689572c5c7a4f281be6dcbaf08c00c3c1918e5207f0fbfddcb7c142",
+    "legacy-export.log": "575347a252efb61b3b3531e9e9c0210fa46008c877c438f0d8c1e849f91dcfd3",
+    "legacy-validation.log": "b0d1acd7b5d23b7b2cd39bf2e3549c03d8f69297561ee0f7c96896c87e02effd",
+    "manifest.json": "8323c76721bf0f463b7ba7c4f534459a0b4f4902d62d3659e72c7692831d3b2c",
+    "pipeline-validation.json": "be35d5f7667568879e46ca23039df66de4f235cf16aaf4e7f52290506eb95644",
+    "raw_manifest.json": "34227f94b97595a89a60d59a5fd05e059684818dae2362c7fb18ed5252ea4ddf",
+    "scene_audit.json": "6fb77d1ee1fa79e150027c4fea6337d81da2d22c6796886c4501081e52b3d870",
+    "still-life-export.log": "1eb2ee1a17aad2caa3fc536dd5b223b6f04bbfe17aafe883ed54fa48817c4dc5",
+    "still_life_256_v1.json": "0b0908b59d3c7ca0b5fc325e83e43d71a05d5f74be3837b7588b551f53f4eb78",
+    "validation.json": "f45ace203bb22a79fd867981059678adffc0a757f9fcef74e18a9841aabe757e"
+  },
+  "contracts_tests_passed": 7
+}

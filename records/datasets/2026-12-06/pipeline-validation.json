@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "frames": 128,
+  "dataset_sha256": "8323c76721bf0f463b7ba7c4f534459a0b4f4902d62d3659e72c7692831d3b2c",
+  "median_reprojection_error_px": 0.03374611146104464,
+  "splits": {
+    "test_joint": 4,
+    "test_light": 24,
+    "test_view": 8,
+    "train": 48,
+    "unused": 8,
+    "val_joint": 4,
+    "val_light": 24,
+    "val_view": 8
+  }
+}

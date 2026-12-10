@@ -1,0 +1,13 @@
+{
+  "frames": 24,
+  "maximum_absolute_error_by_channel": {
+    "rgb": 3.3974647521972656e-06,
+    "mask": 0.0,
+    "albedo": 0.0,
+    "roughness": 0.0,
+    "normal_ws": 1.7881393432617188e-07,
+    "position_ws": 0.0,
+    "depth_z": 0.0,
+    "valid_surface": 0.0
+  }
+}

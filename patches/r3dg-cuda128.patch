@@ -1,0 +1,29 @@
+diff --git a/bvh/src/construct.cu b/bvh/src/construct.cu
+index 5f43789..0124710 100644
+--- a/bvh/src/construct.cu
++++ b/bvh/src/construct.cu
+@@ -163,7 +163,7 @@ void construct_bvh(
+     thrust::device_ptr<aabb_type> aabbs_ptr = thrust::device_pointer_cast(aabbs_internal);
+     const auto aabb_whole = thrust::reduce(
+             aabbs_ptr + num_internal_nodes, aabbs_ptr + num_nodes, default_aabb,
+-            [] __device__ (const aabb_type& lhs, const aabb_type& rhs) {
++            [] __device__ (const aabb_type& lhs, const aabb_type& rhs) -> aabb_type {
+                 return merge(lhs, rhs);
+             });
+     thrust::device_vector<uint32_t> morton32(num_objects);
+@@ -183,7 +183,7 @@ void construct_bvh(
+     thrust::device_ptr<uint64_t> morton_ptr = thrust::device_pointer_cast(morton);
+     thrust::transform(morton32.begin(), morton32.end(), indices.begin(),
+                       morton_ptr,
+-                      [] __device__ (const uint32_t m, const uint32_t idx)
++                      [] __device__ (const uint32_t m, const uint32_t idx) -> uint64_t
+                       {
+                           uint64_t m64 = m;
+                           m64 <<= 31;
+@@ -263,4 +263,4 @@ void construct_bvh(
+                          }
+                          return;
+                      });
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,7 @@
+KNN_CUDA_PASS
+GAUSSIAN_FORWARD_BACKWARD_PASS
+BVH_BUILD_TRACE_PASS
+D:\_project\T3DGauss\.venv\Lib\site-packages\torch\utils\cpp_extension.py:2356: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+  warnings.warn(
+NVDIFFRAST_TEXTURE_BACKWARD_PASS

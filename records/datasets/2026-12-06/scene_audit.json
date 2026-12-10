@@ -1,0 +1,178 @@
+{
+  "status": "PASS",
+  "validation": {
+    "status": "PASS",
+    "frames": 128,
+    "dataset_sha256": "8323c76721bf0f463b7ba7c4f534459a0b4f4902d62d3659e72c7692831d3b2c",
+    "median_reprojection_error_px": 0.03374611146104464,
+    "splits": {
+      "test_joint": 4,
+      "test_light": 24,
+      "test_view": 8,
+      "train": 48,
+      "unused": 8,
+      "val_joint": 4,
+      "val_light": 24,
+      "val_view": 8
+    }
+  },
+  "materials": {
+    "GlossyRedSphere": {
+      "interior_samples": 62713,
+      "roughness_max_error": 2.9802322387695312e-08
+    },
+    "MediumBlueCylinder": {
+      "interior_samples": 68136,
+      "roughness_max_error": 5.960464477539063e-08
+    },
+    "MatteOchreSphere": {
+      "interior_samples": 58645,
+      "roughness_max_error": 5.960464477539063e-08
+    }
+  },
+  "audit_light": "l000",
+  "minimum_foreground_margin_px": 38,
+  "observed_surface_bounds": {
+    "min": [
+      -0.5796770453453064,
+      -0.45966851711273193,
+      -0.25497663021087646
+    ],
+    "max": [
+      0.5398911833763123,
+      0.5896162986755371,
+      0.28973737359046936
+    ]
+  },
+  "per_camera": {
+    "c000": {
+      "foreground_margin_px": 45,
+      "material_sample_counts": {
+        "GlossyRedSphere": 681,
+        "MediumBlueCylinder": 6170,
+        "MatteOchreSphere": 4146
+      }
+    },
+    "c001": {
+      "foreground_margin_px": 44,
+      "material_sample_counts": {
+        "GlossyRedSphere": 1371,
+        "MediumBlueCylinder": 5196,
+        "MatteOchreSphere": 4990
+      }
+    },
+    "c002": {
+      "foreground_margin_px": 52,
+      "material_sample_counts": {
+        "GlossyRedSphere": 2432,
+        "MediumBlueCylinder": 2835,
+        "MatteOchreSphere": 5359
+      }
+    },
+    "c003": {
+      "foreground_margin_px": 38,
+      "material_sample_counts": {
+        "GlossyRedSphere": 4798,
+        "MediumBlueCylinder": 1311,
+        "MatteOchreSphere": 4991
+      }
+    },
+    "c004": {
+      "foreground_margin_px": 45,
+      "material_sample_counts": {
+        "GlossyRedSphere": 5663,
+        "MediumBlueCylinder": 1217,
+        "MatteOchreSphere": 4067
+      }
+    },
+    "c005": {
+      "foreground_margin_px": 51,
+      "material_sample_counts": {
+        "GlossyRedSphere": 5861,
+        "MediumBlueCylinder": 3791,
+        "MatteOchreSphere": 1397
+      }
+    },
+    "c006": {
+      "foreground_margin_px": 41,
+      "material_sample_counts": {
+        "GlossyRedSphere": 5152,
+        "MediumBlueCylinder": 5398,
+        "MatteOchreSphere": 1750
+      }
+    },
+    "c007": {
+      "foreground_margin_px": 44,
+      "material_sample_counts": {
+        "GlossyRedSphere": 3928,
+        "MediumBlueCylinder": 6257,
+        "MatteOchreSphere": 916
+      }
+    },
+    "c008": {
+      "foreground_margin_px": 46,
+      "material_sample_counts": {
+        "GlossyRedSphere": 3060,
+        "MediumBlueCylinder": 5299,
+        "MatteOchreSphere": 4497
+      }
+    },
+    "c009": {
+      "foreground_margin_px": 42,
+      "material_sample_counts": {
+        "GlossyRedSphere": 4303,
+        "MediumBlueCylinder": 3244,
+        "MatteOchreSphere": 4956
+      }
+    },
+    "c010": {
+      "foreground_margin_px": 45,
+      "material_sample_counts": {
+        "GlossyRedSphere": 5435,
+        "MediumBlueCylinder": 3676,
+        "MatteOchreSphere": 3800
+      }
+    },
+    "c011": {
+      "foreground_margin_px": 39,
+      "material_sample_counts": {
+        "GlossyRedSphere": 4634,
+        "MediumBlueCylinder": 5367,
+        "MatteOchreSphere": 2852
+      }
+    },
+    "c012": {
+      "foreground_margin_px": 43,
+      "material_sample_counts": {
+        "GlossyRedSphere": 2122,
+        "MediumBlueCylinder": 4716,
+        "MatteOchreSphere": 5158
+      }
+    },
+    "c013": {
+      "foreground_margin_px": 43,
+      "material_sample_counts": {
+        "GlossyRedSphere": 5472,
+        "MediumBlueCylinder": 4958,
+        "MatteOchreSphere": 2263
+      }
+    },
+    "c014": {
+      "foreground_margin_px": 43,
+      "material_sample_counts": {
+        "GlossyRedSphere": 5180,
+        "MediumBlueCylinder": 2427,
+        "MatteOchreSphere": 4583
+      }
+    },
+    "c015": {
+      "foreground_margin_px": 44,
+      "material_sample_counts": {
+        "GlossyRedSphere": 2621,
+        "MediumBlueCylinder": 6274,
+        "MatteOchreSphere": 2920
+      }
+    }
+  },
+  "scope": "All frames pass dataset validation; intrinsic/material/framing audit uses first light at every camera. Observed bounds do not prove unseen geometry bounds."
+}

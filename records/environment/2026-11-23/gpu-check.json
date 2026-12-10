@@ -1,0 +1,15 @@
+{
+  "python": "3.11.14",
+  "torch": "2.7.1+cu128",
+  "cuda_runtime": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "vram_GiB": 15.92828369140625,
+  "initial_loss": 0.03999999910593033,
+  "final_loss": 4.93758022912516e-07,
+  "cuda_autograd": "PASS",
+  "gaussian_extensions": "NOT_TESTED"
+}
