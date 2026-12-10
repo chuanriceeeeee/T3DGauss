@@ -1,9 +1,0 @@
-{
-  "stage": "materials",
-  "seconds": 10.4555098,
-  "exit_code": 1,
-  "steps": 3200,
-  "smooth": 0.03,
-  "albedo_lr": 0.025,
-  "roughness_lr": 0.08
-}

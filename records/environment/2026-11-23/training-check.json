@@ -1,8 +1,0 @@
-{
-  "steps": 200,
-  "initial_mse": 0.000805550254881382,
-  "final_mse": 6.061925592569517e-13,
-  "gaussian_optimization": "PASS",
-  "save_reload": "PASS",
-  "scope": "synthetic same-renderer color fit; not BRDF recovery or paper reproduction"
-}

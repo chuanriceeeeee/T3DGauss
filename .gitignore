@@ -7,7 +7,5 @@ data/*
 data/still_life_256_v1/*
 !data/still_life_256_v1/manifest.json
 !data/still_life_256_v1/frames/
-!data/still_life_256_v1/previews/
 __pycache__/
-/.submission_stage_*/
 /T3DGauss_submission.zip

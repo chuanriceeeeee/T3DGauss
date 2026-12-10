@@ -1,8 +1,0 @@
-{
-  "main_run": "outputs/still_life_256_main",
-  "main_completed": true,
-  "ablation_started": false,
-  "reason": "visual material check failed; red/rough sphere roughness estimates remain biased toward middle values",
-  "geometry_preserved_in_asset": true,
-  "gaussian_count": 6144
-}

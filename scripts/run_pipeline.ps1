@@ -13,12 +13,15 @@ Push-Location $projectRoot
 try {
     . (Join-Path $PSScriptRoot 'activate.ps1')
     $python=Join-Path $projectRoot '.venv/Scripts/python.exe'
-    if (-not (Test-Path (Join-Path $Dataset 'raw_manifest.json'))) {
+    $manifest = Join-Path $Dataset 'manifest.json'
+    $rawManifest = Join-Path $Dataset 'raw_manifest.json'
+    if (-not (Test-Path -LiteralPath $manifest) -and -not (Test-Path -LiteralPath $rawManifest)) {
         if (-not (Test-Path -LiteralPath $Blender)) { throw 'Blender executable not found; use -Blender' }
         & $Blender --background --python-exit-code 1 --python scripts/blender_export.py -- --config $Config --output $Dataset
         if($LASTEXITCODE -ne 0){throw 'Blender export failed'}
     }
-    $existing=Get-Content (Join-Path $Dataset 'raw_manifest.json') -Raw -Encoding utf8 | ConvertFrom-Json
+    $sourceManifest = if (Test-Path -LiteralPath $manifest) { $manifest } else { $rawManifest }
+    $existing = Get-Content -LiteralPath $sourceManifest -Raw -Encoding utf8 | ConvertFrom-Json
     $requested=Get-Content $Config -Raw -Encoding utf8 | ConvertFrom-Json
     if (($existing.generator.config | ConvertTo-Json -Depth 30 -Compress) -ne ($requested | ConvertTo-Json -Depth 30 -Compress)) {
         throw 'Config differs from existing immutable dataset; choose a new -Dataset directory'
