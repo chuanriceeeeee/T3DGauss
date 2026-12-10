@@ -1,0 +1,4 @@
+# These files are covered by SHA256 manifests or stored evidence hashes.
+/records/** -text
+/fixtures/** -text
+/data/still_life_256_v1/** -text

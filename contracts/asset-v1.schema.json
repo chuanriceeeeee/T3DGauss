@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T3DGauss physical PBR Gaussian asset 1.0.0",
+  "type": "object",
+  "required": ["schema_version", "representation", "world", "parameters", "files", "count", "roughness_semantics", "shading", "dataset_sha256", "scene_id", "geometry_sha256", "geometry_init", "geometry_steps", "material_steps", "truth_material_supervision"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "representation": {"const": "physical_pbr_gaussians"},
+    "parameters": {"const": "activated_physical"},
+    "count": {"type": "integer", "minimum": 4},
+    "dataset_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "geometry_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "truth_material_supervision": {"type": "boolean"},
+    "files": {"type": "object", "required": ["gaussians.npz", "gaussians.ply"], "additionalProperties": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}}
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T3DGauss canonical dataset 1.0.0",
+  "type": "object",
+  "required": ["schema_version", "scene_id", "seed", "world", "image", "generator", "cameras", "lights", "frames"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "scene_id": {"type": "string", "minLength": 1},
+    "seed": {"type": "integer"},
+    "world": {"type": "object", "required": ["handedness", "up", "unit"], "properties": {"handedness": {"const": "right"}, "up": {"const": "+Z"}, "unit": {"const": "meter"}}},
+    "image": {"type": "object", "required": ["origin", "layout", "dtype", "rgb", "pixel_centers", "depth", "normal"], "properties": {"origin": {"const": "top_left"}, "layout": {"const": "HWC"}, "dtype": {"const": "float32"}, "rgb": {"const": "scene_linear_premultiplied_black"}, "pixel_centers": {"const": "u+0.5,v+0.5"}, "depth": {"const": "positive_camera_z"}, "normal": {"const": "world_unit"}}},
+    "generator": {"type": "object"},
+    "cameras": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "required": ["split", "width", "height", "K", "camera_to_world_cv", "camera_to_world_blender"], "properties": {"split": {"enum": ["train", "val", "test"]}, "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1}, "K": {"$ref": "#/$defs/matrix3"}, "camera_to_world_cv": {"$ref": "#/$defs/matrix4"}, "camera_to_world_blender": {"$ref": "#/$defs/matrix4"}}}},
+    "lights": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "required": ["split", "type", "direction_ws", "radiance", "radiance_semantics"], "properties": {"split": {"enum": ["train", "val", "test"]}, "type": {"const": "directional"}, "direction_ws": {"$ref": "#/$defs/vector3"}, "radiance": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0}}}}},
+    "frames": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "camera_id", "light_id", "exr", "npz", "split", "sha256"], "properties": {"id": {"type": "string"}, "camera_id": {"type": "string"}, "light_id": {"type": "string"}, "exr": {"type": "string"}, "npz": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "split": {"enum": ["train", "val_view", "val_light", "val_joint", "test_view", "test_light", "test_joint", "unused"]}}}}
+  },
+  "$defs": {
+    "vector3": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "matrix3": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/vector3"}},
+    "matrix4": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}}}
+  }
+}
