@@ -57,3 +57,29 @@ python scripts/audit_ablation_runs.py --archive
 | 多光照，固定 Roughness 为 0.5 | 27.58 | 0.00866 | 0.05405 | 0.22566 | 93.32% |
 
 在这个场景里，多光照组的换光图像误差和 Albedo 误差低于单光照组。固定 Roughness 组的 PSNR 略高，但粗糙度误差也更大。当前着色器只计算直接方向光，表中结果限于这个合成场景。
+
+## 复现自适应 KNN 粗糙度实验
+
+先按上面的默认命令运行 `reproduce_ablation.ps1`，生成带有几何和材质的基线目录。下面的命令固定基线材质，微调法线 400 步，再重新拟合材质。两组使用同一份微调后的几何。
+
+```powershell
+$dataset = 'data/still_life_256_v1'
+$base = 'outputs/reproduce_256/still_life_256_main_v3'
+$fixed = 'outputs/knn_fixed_005'
+$adaptive = 'outputs/knn_adaptive_005'
+python scripts/refine_normals.py --dataset $dataset --base $base --run $fixed --steps 400
+New-Item -ItemType Directory -Path $adaptive
+Copy-Item "$fixed/geometry" "$adaptive/geometry" -Recurse
+python scripts/pipeline.py materials --dataset $dataset --run $fixed --steps 3200 --knn-smooth 0.05
+python scripts/pipeline.py materials --dataset $dataset --run $adaptive --steps 3200 --knn-smooth 0.05 --adaptive-knn
+foreach ($run in @($fixed, $adaptive)) {
+    python scripts/pipeline.py evaluate --dataset $dataset --run $run
+    python scripts/analyze_material_run.py --dataset $dataset --run $run --output "$run/material_diagnostics.json"
+}
+```
+
+每组的整体指标在 `evaluation/metrics.json`，分物体误差在 `material_diagnostics.json`。要比较其他权重，请换用新目录。续训时保持原来的平滑参数。
+
+## 本地实验看板
+
+在项目根目录运行 `python scripts/serve_dashboard.py`，浏览器打开 [本地看板](http://127.0.0.1:8765/)，可查看归档基线的换光结果和材质图。新 KNN 实验的指标请直接查看上述输出文件。

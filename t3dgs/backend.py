@@ -1,4 +1,4 @@
-"""把项目的相机和材质参数接到 Relightable3DGaussian 光栅化器。"""
+"""封装底层 Relightable3DGaussian 光栅化器与直接光 PBR 着色。"""
 from pathlib import Path
 import sys
 
@@ -33,7 +33,7 @@ def camera_from_record(record):
 
     fov_x = 2.0 * np.arctan(width / (2.0 * intrinsics[0, 0]))
     fov_y = 2.0 * np.arctan(height / (2.0 * intrinsics[1, 1]))
-    # 上游 Camera 接收转置后的旋转矩阵，平移仍用 w2c 的最后一列。
+    # 参考库 Camera 接口要求旋转矩阵按转置形式传入
     return Camera(
         0,
         w2c[:3, :3].T,
@@ -90,7 +90,7 @@ def rasterize(
         False,
     )
 
-    # 把相机空间 Z 当作一个特征通道，让深度和材质按同样的 alpha 权重合成。
+    # 手动计算相机空间 Z 深度拼入特征通道，确保深度与材质属性使用一致的归一化语义
     xyz = geometry['xyz']
     xyz_homo = torch.cat([xyz, torch.ones_like(xyz[:, :1])], dim=-1)
     cam_z = (xyz_homo @ camera.world_view_transform)[:, 2:3]
@@ -128,17 +128,45 @@ def shade(geometry, albedo, roughness, camera, light):
     light_dir = tensor(light['direction_ws'])[None].expand_as(normal)
     view_dir = F.normalize(camera.camera_center[None] - geometry['xyz'], dim=-1)
 
-    # 这里用固定 F0 的电介质材质，只计算方向光的直接照明。
+    # 非金属电介质 F0=0.04，直接方向光（暂不含阴影可见性与间接光）
     specular = GGX_specular(normal, view_dir, light_dir[:, None], roughness, 0.04)[:, 0]
     radiance = tensor(light['radiance'])[None]
     ndotl = (normal * light_dir).sum(dim=-1, keepdim=True).clamp_min(0.0)
     return (albedo / np.pi + specular) * radiance * ndotl
 
 
-def pbr_render(geometry, albedo, roughness, camera, light):
+@torch.no_grad()
+def trace_lights(geometry, lights, offset, opacity_floor):
+    """固定几何时按灯缓存可见性。抵消固定版本 bvh.RayTracer 内置的 0.05 米偏移。"""
+    from bvh import RayTracer
+
+    xyz = geometry['xyz']
+    scales, rotations = geometry['scale'], geometry['rotation_wxyz']
+    tracer = RayTracer(xyz, scales, rotations)
+    inverse_covariance = GaussianModel(0).covariance_activation(1 / scales, 1.0, rotations)
+    opacity = geometry['opacity'][:, 0]
+    blockers = opacity.masked_fill(opacity < opacity_floor, 0).contiguous()
+    result = {}
+    for key, light in lights.items():
+        directions = tensor(light['direction_ws']).expand_as(xyz).contiguous()
+        origins = xyz + (offset - 0.05) * directions
+        transmission = tracer.trace_visibility(
+            origins, directions, xyz, inverse_covariance, blockers, geometry['normal_ws'],
+        )['visibility']
+        if transmission.shape != geometry['opacity'].shape or not (
+            (transmission >= 0) & (transmission <= 1)
+        ).all():
+            raise ValueError(f'Invalid transmission for {key}')
+        result[key] = transmission
+    return result
+
+
+def pbr_render(geometry, albedo, roughness, camera, light, visibility=None):
     unit_normal = F.normalize(geometry['normal_ws'], dim=-1)
     features = torch.cat([albedo, roughness, unit_normal], dim=-1)
     shaded_rgb = shade(geometry, albedo, roughness, camera, light)
+    if visibility is not None:
+        shaded_rgb = shaded_rgb * visibility
     return rasterize(geometry, camera, colors=shaded_rgb, features=features)
 
 

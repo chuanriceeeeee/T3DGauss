@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T3DGauss · 重光照实验</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">T3DGauss · 受控光照材质反演与重光照</a>
+      <div class="topbar-actions">
+        <span class="connection" id="connection"><span id="connection-text" role="status">连接中</span></span>
+        <a id="api-link" class="link-btn" href="/api/dashboard" target="_blank" rel="noopener">查看 API</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h1>重光照实验结果</h1>
+      <p id="dataset-detail" class="muted">正在读取数据集…</p>
+    </section>
+
+    <p class="notice" id="notice" role="status" hidden></p>
+
+    <section class="controls" aria-label="评测筛选">
+      <label class="field">
+        <span>数据集</span>
+        <select id="scene" disabled>
+          <option value="still_life_256_v1">三物体场景</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>实验组</span>
+        <select id="run" disabled></select>
+      </label>
+      <label class="field">
+        <span>评测划分</span>
+        <select id="split" disabled></select>
+      </label>
+      <label class="field">
+        <span>帧</span>
+        <select id="frame" disabled></select>
+      </label>
+      <button class="btn refresh" id="refresh" type="button">刷新</button>
+    </section>
+
+    <section class="main-view">
+      <div class="preview-col">
+        <div class="viewport">
+          <div class="image-square" id="image-square" hidden>
+            <img id="preview" alt="" decoding="async">
+          </div>
+          <p id="image-placeholder" class="muted">暂无预览</p>
+        </div>
+
+        <div class="views" id="views" role="group" aria-label="预览通道">
+          <button type="button" data-view="prediction" aria-pressed="true">预测</button>
+          <button type="button" data-view="reference" aria-pressed="false">真值</button>
+          <button type="button" data-view="error" aria-pressed="false">误差</button>
+          <button type="button" data-view="albedo" aria-pressed="false">Albedo</button>
+          <button type="button" data-view="roughness" aria-pressed="false">Roughness</button>
+        </div>
+
+        <p class="preview-caption">
+          <span id="frame-meta">正在加载预览…</span>
+          <span id="resolution" class="mono">—</span>
+        </p>
+      </div>
+
+      <div class="info-col">
+        <h2>当前实验说明</h2>
+        <p class="desc">
+          本页展示受控方向光下的 3D 高斯材质反演结果。左侧可切换查看重光照渲染预测图、Blender 真值图、像素误差图，以及反演得到的漫反射反照率（Albedo）和粗糙度（Roughness）。
+        </p>
+
+        <div class="subhead">
+          <span id="split-detail">—</span>
+          <span id="data-source" class="muted">—</span>
+        </div>
+
+        <dl class="kv-list">
+          <div>
+            <dt>PSNR ↑</dt>
+            <dd><strong id="psnr">—</strong> dB</dd>
+          </div>
+          <div>
+            <dt>RGB MAE ↓</dt>
+            <dd id="rgb" class="mono">—</dd>
+          </div>
+          <div>
+            <dt>Albedo MAE ↓</dt>
+            <dd id="albedo" class="mono">—</dd>
+          </div>
+          <div>
+            <dt>Roughness MAE ↓</dt>
+            <dd id="roughness" class="mono">—</dd>
+          </div>
+          <div>
+            <dt>材质覆盖率</dt>
+            <dd id="coverage" class="mono">—</dd>
+          </div>
+          <div>
+            <dt>材质训练步数</dt>
+            <dd id="training-steps" class="mono">—</dd>
+          </div>
+          <div>
+            <dt>产物更新时间</dt>
+            <dd id="data-time" class="mono">—</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="comparison">
+      <div class="subhead">
+        <h2>消融实验对比</h2>
+        <span id="comparison-detail" class="muted">—</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">实验组</th>
+              <th scope="col">PSNR ↑</th>
+              <th scope="col">RGB MAE ↓</th>
+              <th scope="col">Albedo MAE ↓</th>
+              <th scope="col">Roughness MAE ↓</th>
+              <th scope="col">材质覆盖率</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span id="manifest-path" class="mono"></span>
+      <span id="checked-time"></span>
+    </footer>
+  </main>
+</body>
+
+</html>

@@ -1,4 +1,4 @@
-"""高斯资产的读写。NPZ 用于评测，PLY 便于用通用工具查看。"""
+"""已激活物理高斯资产的双格式（NPZ + 二进制 PLY）读写与一致性校验。"""
 import json
 from pathlib import Path
 
@@ -64,6 +64,7 @@ def save_asset(root, arrays, metadata):
     ply_path = root_dir / 'gaussians.ply'
     np.savez_compressed(npz_path, **clean_arrays)
 
+    # 同步导出小端二进制 PLY，方便通用 3D 工具读取
     dtype_spec = []
     for col_names in PLY_FIELDS.values():
         for name in col_names:
@@ -90,7 +91,11 @@ def save_asset(root, arrays, metadata):
         },
         'count': num_gaussians,
         'roughness_semantics': 'perceptual_r; GGX alpha=r^2',
-        'shading': 'Lambert + baseline GGX; dielectric F0=0.04; directional lights; no visibility/indirect',
+        'shading': (
+            'Lambert + GGX; dielectric F0=0.04; directional Gaussian BVH visibility; no indirect'
+            if metadata.get('material_options', {}).get('visibility')
+            else 'Lambert + baseline GGX; dielectric F0=0.04; directional lights; no visibility/indirect'
+        ),
     }
     write_json(root_dir / 'asset.json', asset_meta)
 
@@ -123,16 +128,14 @@ def load_asset(root):
         arrays = {key: package[key] for key in SHAPES}
     validate_arrays(arrays)
 
-    # 两种文件必须存着同一组已经激活的参数，避免把训练用的 raw PLY 混进来。
+    # 校验 PLY 与 NPZ 每个标量完全一致，防止双格式出现偏差
     ply_data = PlyData.read(str(file_paths['gaussians.ply']))
     if ply_data.text or ply_data.byte_order != '<':
         raise ValueError('PLY must use binary little-endian format')
     ply_vertex = ply_data['vertex']
     ordered_names = [name for names in PLY_FIELDS.values() for name in names]
-    if any(
-        name not in ply_vertex.data.dtype.names or ply_vertex[name].dtype != np.dtype('<f4')
-        for name in ordered_names
-    ):
+    if any(name not in ply_vertex.data.dtype.names or ply_vertex[name].dtype != np.dtype('<f4')
+           for name in ordered_names):
         raise ValueError('Invalid PLY vertex fields')
     expected = np.concatenate([arrays[key] for key in PLY_FIELDS], axis=1)
     actual = np.stack([ply_vertex[name] for name in ordered_names], axis=1)
